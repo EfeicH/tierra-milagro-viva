@@ -10,33 +10,79 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcercaRouteImport } from './routes/acerca'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as EdicionesIndexRouteImport } from './routes/ediciones.index'
+import { Route as EdicionesSlugRouteImport } from './routes/ediciones.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcercaRoute = AcercaRouteImport.update({
+  id: '/acerca',
+  path: '/acerca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdicionesIndexRoute = EdicionesIndexRouteImport.update({
+  id: '/ediciones/',
+  path: '/ediciones/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdicionesSlugRoute = EdicionesSlugRouteImport.update({
+  id: '/ediciones/$slug',
+  path: '/ediciones/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acerca': typeof AcercaRoute
+  '/contacto': typeof ContactoRoute
+  '/ediciones/$slug': typeof EdicionesSlugRoute
+  '/ediciones/': typeof EdicionesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acerca': typeof AcercaRoute
+  '/contacto': typeof ContactoRoute
+  '/ediciones/$slug': typeof EdicionesSlugRoute
+  '/ediciones': typeof EdicionesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acerca': typeof AcercaRoute
+  '/contacto': typeof ContactoRoute
+  '/ediciones/$slug': typeof EdicionesSlugRoute
+  '/ediciones/': typeof EdicionesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/acerca' | '/contacto' | '/ediciones/$slug' | '/ediciones/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/acerca' | '/contacto' | '/ediciones/$slug' | '/ediciones'
+  id:
+    | '__root__'
+    | '/'
+    | '/acerca'
+    | '/contacto'
+    | '/ediciones/$slug'
+    | '/ediciones/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcercaRoute: typeof AcercaRoute
+  ContactoRoute: typeof ContactoRoute
+  EdicionesSlugRoute: typeof EdicionesSlugRoute
+  EdicionesIndexRoute: typeof EdicionesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +94,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acerca': {
+      id: '/acerca'
+      path: '/acerca'
+      fullPath: '/acerca'
+      preLoaderRoute: typeof AcercaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ediciones/': {
+      id: '/ediciones/'
+      path: '/ediciones'
+      fullPath: '/ediciones/'
+      preLoaderRoute: typeof EdicionesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ediciones/$slug': {
+      id: '/ediciones/$slug'
+      path: '/ediciones/$slug'
+      fullPath: '/ediciones/$slug'
+      preLoaderRoute: typeof EdicionesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcercaRoute: AcercaRoute,
+  ContactoRoute: ContactoRoute,
+  EdicionesSlugRoute: EdicionesSlugRoute,
+  EdicionesIndexRoute: EdicionesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -32,6 +32,24 @@
  */
 
 @theme inline {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --color-papel: var(--papel);
+  --color-tinta: var(--tinta);
+  --color-cielo: var(--cielo);
+  --color-sol: var(--sol);
+  --color-rojo: var(--rojo);
+  --color-azul: var(--azul);
+  --color-arena: var(--arena);
+  --color-arena-clara: var(--arena-clara);
+  --color-govco: var(--govco);
+  --color-pie: var(--pie);
+  --color-pie-texto: var(--pie-texto);
+  --color-lector: var(--lector);
+  --color-lector-panel: var(--lector-panel);
+  --color-lector-linea: var(--lector-linea);
+  --color-lector-texto: var(--lector-texto);
+  --color-lector-tenue: var(--lector-tenue);
+  --shadow-libro: var(--sombra-libro);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -59,91 +77,74 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.375rem;
+  /* Colores tomados de la revista: tinta del logo, trazo celeste, cintas tricolor y arena. */
+  --papel: oklch(1 0 0);
+  --tinta: oklch(0.295 0.094 283);
+  --cielo: oklch(0.69 0.125 236);
+  --sol: oklch(0.85 0.17 86);
+  --rojo: oklch(0.55 0.21 24);
+  --azul: oklch(0.37 0.115 264);
+  --arena: oklch(0.81 0.08 88);
+  --arena-clara: oklch(0.957 0.018 84);
+  --govco: oklch(0.53 0.165 262);
+  --pie: var(--tinta);
+  --pie-texto: oklch(0.97 0.01 283);
+  --lector: oklch(0.2 0.055 283);
+  --lector-panel: oklch(0.26 0.075 283);
+  --lector-linea: oklch(0.36 0.07 283);
+  --lector-texto: oklch(0.97 0.01 283);
+  --lector-tenue: oklch(0.8 0.03 283);
+  --sombra-libro: 0 1.5rem 3rem -0.75rem oklch(0.15 0.05 283 / 55%);
+
+  --background: var(--papel);
+  --foreground: oklch(0.27 0.05 283);
+  --card: var(--papel);
+  --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --primary: var(--tinta);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--arena-clara);
+  --secondary-foreground: var(--tinta);
+  --muted: var(--arena-clara);
+  --muted-foreground: oklch(0.45 0.045 283);
+  --accent: var(--arena-clara);
+  --accent-foreground: var(--tinta);
+  --destructive: var(--rojo);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.89 0.015 283);
+  --input: oklch(0.75 0.03 283);
+  --ring: oklch(0.55 0.15 245);
 }
 
-.dark {
+/* Alto contraste que activa la persona desde la barra superior. */
+.alto-contraste {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0 0 0);
+  --primary: oklch(0.9 0.18 95);
+  --primary-foreground: oklch(0 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted-foreground: oklch(1 0 0);
+  --accent: oklch(0.3 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --arena-clara: oklch(0.12 0 0);
+  --border: oklch(1 0 0);
+  --input: oklch(1 0 0);
+  --ring: oklch(0.9 0.18 95);
+  --govco: oklch(0 0 0);
+  --pie: oklch(0 0 0);
+  --pie-texto: oklch(1 0 0);
+  --lector: oklch(0 0 0);
+  --lector-panel: oklch(0.12 0 0);
+  --lector-linea: oklch(0.6 0 0);
+  --lector-texto: oklch(1 0 0);
+  --lector-tenue: oklch(1 0 0);
 }
 
 @layer base {
@@ -154,5 +155,88 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Las hojas las crea la librería del libro fuera de React. */
+.libro-revista {
+  filter: drop-shadow(0 1rem 1.75rem oklch(0.05 0.03 283 / 60%));
+}
+.hoja-revista {
+  overflow: hidden;
+  background: var(--papel);
+}
+.hoja-revista > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.hoja-revista > img:not([src]) {
+  visibility: hidden;
+}
+.hoja-revista > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.marca-busqueda {
+  position: absolute;
+  background: var(--sol);
+  mix-blend-mode: multiply;
+}
+
+/* La cinta tricolor de la revista se dibuja al entrar. */
+.cinta path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: dibujar-cinta 1.8s cubic-bezier(0.3, 0, 0.15, 1) backwards;
+}
+.cinta path:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.cinta path:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes dibujar-cinta {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Portada que se entreabre al señalarla. */
+.portada-viva {
+  perspective: 1800px;
+}
+.portada-viva .tapa {
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.portada-viva:is(:hover, :focus-visible) .tapa {
+  transform: rotateY(-32deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta path {
+    animation: none;
+  }
+  .portada-viva .tapa {
+    transition: none;
   }
 }
